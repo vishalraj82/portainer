@@ -1,0 +1,54 @@
+services:
+  speedtest-tracker-day:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    restart: unless-stopped
+    container_name: speedtest-tracker-day
+    ports:
+      - "${SPEEDTEST_HTTP_PORT:-7800}:80"
+      - "${SPEEDTEST_HTTPS_PORT:-3443}:443"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      APP_KEY: base64:WAgBBXwKQigjFw7eNot7/D1NTwduzB0kTCmUZKq/RbI=
+      APP_URL: https://speed.vishalr.in
+      APP_TIMESONE: Asia/Dubai
+      APP_LOCALE: en
+      DISPLAY_TIMEZONE: Asia/Dubai
+      DB_CONNECTION: mysql
+      DB_HOST: 192.168.0.249
+      DB_PORT: 3306
+      DB_DATABASE: speedtest
+      DB_USERNAME: stuser
+      DB_PASSWORD: stKm7Iv80l
+      SPEEDTEST_SCHEDULE: 0,30 6-22 * * *
+    volumes:
+      - config:/config
+    labels:
+      - homepage.group=Monitoring
+      - homepage.name=ISP Speed Test 
+      - homepage.icon=speed-test.png
+      - homepage.href=https://speed.vishalr.in/
+      - homepage.description=Monitor ISP speed
+  speedtest-tracker-night:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    restart: unless-stopped
+    container_name: speedtest-tracker-night
+    environment:
+      PUID: 1000
+      PGID: 1000
+      APP_KEY: base64:WAgBBXwKQigjFw7eNot7/D1NTwduzB0kTCmUZKq/RbI=
+      APP_URL: https://speed.vishalr.in
+      APP_TIMESONE: Asia/Dubai
+      APP_LOCALE: en
+      DISPLAY_TIMEZONE: Asia/Dubai
+      DB_CONNECTION: mysql
+      DB_HOST: 192.168.0.249
+      DB_PORT: 3306
+      DB_DATABASE: speedtest
+      DB_USERNAME: stuser
+      DB_PASSWORD: stKm7Iv80l
+      SPEEDTEST_SCHEDULE:  0 0-5,23 * * *
+    volumes:
+      - config:/config
+volumes:
+  config:

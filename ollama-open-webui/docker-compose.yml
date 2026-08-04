@@ -1,0 +1,31 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "${OPEN_WEBUI_PORT:-8880}:8080"
+    volumes:
+      - data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    depends_on:
+      - ollama
+    labels:
+      - homepage.group=Artifical Intelligence
+      - homepage.name=Ollama
+      - homepage.icon=ollama.png
+      - homepage.href=https://ollama.vishalr.in/
+      - homepage.description=Ollama
+
+volumes:
+  data:
+  ollama:

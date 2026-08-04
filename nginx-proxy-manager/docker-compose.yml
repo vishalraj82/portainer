@@ -1,0 +1,29 @@
+services:
+  app:
+    image: jc21/nginx-proxy-manager:2.15.1
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    ports:
+      - "${NPM_HTTP_PORT:-80}:80"
+      - "${NPM_HTTPS_PORT:-443}:443"
+      - "${NPM_ADMIN_PORT:-8181}:81"
+    environment:
+      TZ: "Asia/Dubai"
+      DB_MYSQL_HOST: "192.168.0.249"
+      DB_MYSQL_PORT: 3306
+      DB_MYSQL_USER: "npmuser"
+      DB_MYSQL_PASSWORD: "npmKm7Iv80l"
+      DB_MYSQL_NAME: "nginx_proxy_manager"
+      DISABLE_IPV6: 'true'
+    volumes:
+      - data:/data
+      - letsencrypt:/etc/letsencrypt
+    labels:
+      homepage.group: Monitoring
+      homepage.name: Nginx Proxy Manager
+      homepage.icon: nginx-proxy-manager.png
+      homepage.href: https://npm.vishalr.in/
+      homepage.description: Nginx Proxy Manager
+volumes:
+  data:
+  letsencrypt:

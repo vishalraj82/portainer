@@ -1,0 +1,33 @@
+services:
+  portracker:
+    image: mostafawahied/portracker:latest
+    container_name: portracker
+    restart: unless-stopped
+    pid: "host"
+    networks:
+      - docker-socket-access
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - data:/data
+    ports:
+      - "${PORTRACKER_PORT:-4999}:4999"
+    environment:
+      - DOCKER_HOST=tcp://docker-socket-proxy:2375
+    labels:
+      - homepage.group=Monitoring
+      - homepage.name=Portracker
+      - homepage.icon=portracker.png
+      - homepage.href=https://portracker.vishalr.in/
+      - homepage.description=Track ports in use
+
+networks:
+  docker-socket-access:
+    external: true
+    name: docker-socket-access
+
+volumes:
+  data:

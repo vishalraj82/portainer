@@ -1,0 +1,29 @@
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: always
+    networks:
+      - docker-socket-access
+    command: -H tcp://docker-socket-proxy:2375
+    environment:
+      DOCKER_HOST: tcp://docker-socket-proxy:2375
+    volumes:
+      -  data:/data
+    ports:
+      - "${PORTAINER_EDGE_PORT:-8000}:8000"
+      - "${PORTAINER_HTTPS_PORT:-9443}:9443"
+    labels:
+      - homepage.group=Docker
+      - homepage.name=Portainer
+      - homepage.icon=portainer.png
+      - homepage.href=https://portainer.vishalr.in/
+      - homepage.description=Docekr stack management
+
+networks:
+  docker-socket-access:
+    external: true
+    name: docker-socket-access
+
+volumes:
+  data:

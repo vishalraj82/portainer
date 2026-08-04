@@ -1,0 +1,22 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    restart: unless-stopped
+    container_name: homepage
+    environment:
+      DOCKER_HOST: tcp://docker-socket-proxy:2375
+      HOMEPAGE_ALLOWED_HOSTS: home.vishalr.in
+    networks:
+      - docker-socket-access
+    ports:
+      - "${HOMEPAGE_PORT:-3300}:3000"
+    volumes:
+      - config:/app/config
+      
+networks:
+  docker-socket-access:
+    name: docker-socket-access
+    external: true
+
+volumes:
+  config:

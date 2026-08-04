@@ -1,0 +1,13 @@
+services:
+  omni-tools:
+    image: iib0011/omni-tools:latest
+    container_name: omni-tools
+    restart: unless-stopped
+    ports:
+      - "${OMNI_TOOLS_PORT:-7080}:80"
+    labels:
+      - homepage.group=Utilities
+      - homepage.name=Omni tools
+      - homepage.icon=omni-tools.png
+      - homepage.href=https://omnitools.vishalr.in/
+      - homepage.description=Omni tools

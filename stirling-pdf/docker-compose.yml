@@ -1,0 +1,15 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    container_name: stirling-pdf
+    ports:
+      - "${STIRLING_PDF_PORT:-7880}:8080"
+    volumes:
+      - ./stirling-data:/configs
+    labels:
+      - homepage.group=Utilities
+      - homepage.name=Stirling PDF
+      - homepage.icon=stirling-pdf.png
+      - homepage.href=https://stirpdf.vishalr.in/
+      - homepage.description=Stirling PDF

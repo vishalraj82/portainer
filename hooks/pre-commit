@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Validates YAML syntax of every staged .yml/.yaml file before allowing a
+# commit. Enable with: git config core.hooksPath hooks
+
+set -euo pipefail
+
+mapfile -t files < <(git diff --cached --name-only --diff-filter=ACM -- '*.yml' '*.yaml')
+
+if [[ ${#files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+if ! python3 -c "import yaml" >/dev/null 2>&1; then
+  echo "error: PyYAML is required for the pre-commit YAML check (pip install pyyaml)" >&2
+  exit 1
+fi
+
+status=0
+for file in "${files[@]}"; do
+  [[ -f "$file" ]] || continue
+  if ! error=$(python3 -c "import sys, yaml; yaml.safe_load(open(sys.argv[1]))" "$file" 2>&1); then
+    echo "error: invalid YAML syntax in $file" >&2
+    echo "$error" >&2
+    status=1
+  fi
+done
+
+exit $status

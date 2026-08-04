@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:9.7.1-oraclelinux9
+    container_name: mysql
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - data:/var/lib/mhsql
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: no
+      MYSQL_INITDB_SKIP_TZINFO: true
+      MYSQL_ROOT_PASSWORD: mysqlKm7Iv80l
+    labels:
+      - homepage.group=Databases
+      - homepage.name=MySQL
+      - homepage.icon=mysql.png
+      - homepage.href=https://mysql.vishalr.in/
+      - homepage.description=MySQL
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:5.2.3
+    container_name: phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "${PHPMYADMIN_PORT:-8080}:80"
+    environment:
+      - PMA_ARBITRARY=1
+    labels:
+      - homepage.group=Databases
+      - homepage.name=PHPMyAdmin
+      - homepage.icon=phpmyadmin.png
+      - homepage.href=https://pma.vishalr.in/
+      - homepage.description=PHP based GUI for MySQL access
+
+volumes:
+  data:

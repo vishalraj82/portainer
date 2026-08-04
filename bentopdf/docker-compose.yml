@@ -1,0 +1,13 @@
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    restart: unless-stopped
+    container_name: bentopdf
+    ports:
+      - "${BENTOPDF_PORT:-3800}:8080"
+    labels:
+      - homepage.group=Utilities
+      - homepage.name=Bento PDF
+      - homepage.icon=bentopdf.png
+      - homepage.href=https://bentopdf.vishalr.in/
+      - homepage.description=Bento PDF utilities

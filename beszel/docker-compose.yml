@@ -1,0 +1,34 @@
+services:
+  beszel:
+    image: henrygd/beszel
+    container_name: beszel
+    restart: unless-stopped
+    environment:
+      APP_URL: https://beszel.vishalr.in
+      DOCKER_HOST: tcp://docker-socket-proxy:2375
+    networks:
+      - docker-socket-access
+    ports:
+      - "${BESZEL_PORT:-8090}:8090"
+    volumes:
+      - data:/beszel_data
+    labels:
+      - homepage.group=Monitoring
+      - homepage.name=Beszel
+      - homepage.icon=beszel.png
+      - homepage.href=https://beszel.vishalr.in/
+      - homepage.description=System monitoring
+    healthcheck:
+      test: ["CMD", "/beszel", "health", "--url", "http://127.0.0.1:8090"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  docker-socket-access:
+    name: docker-socket-access
+    external: true
+
+volumes:
+  data:
