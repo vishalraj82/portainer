@@ -23,7 +23,7 @@ services:
       - homepage.group=Artifical Intelligence
       - homepage.name=Ollama
       - homepage.icon=ollama.png
-      - homepage.href=https://ollama.vishalr.in/
+      - homepage.href=https://ollama.${DOMAIN}/
       - homepage.description=Ollama
 
 volumes:

@@ -17,7 +17,7 @@ services:
       - homepage.group=Docker
       - homepage.name=Portainer
       - homepage.icon=portainer.png
-      - homepage.href=https://portainer.vishalr.in/
+      - homepage.href=https://portainer.${DOMAIN}/
       - homepage.description=Docekr stack management
 
 networks:

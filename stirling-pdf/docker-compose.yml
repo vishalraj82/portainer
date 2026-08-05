@@ -11,5 +11,5 @@ services:
       - homepage.group=Utilities
       - homepage.name=Stirling PDF
       - homepage.icon=stirling-pdf.png
-      - homepage.href=https://stirpdf.vishalr.in/
+      - homepage.href=https://stirpdf.${DOMAIN}/
       - homepage.description=Stirling PDF

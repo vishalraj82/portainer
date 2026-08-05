@@ -21,7 +21,7 @@ services:
       - homepage.group=Monitoring
       - homepage.name=Portracker
       - homepage.icon=portracker.png
-      - homepage.href=https://portracker.vishalr.in/
+      - homepage.href=https://portracker.${DOMAIN}/
       - homepage.description=Track ports in use
 
 networks:

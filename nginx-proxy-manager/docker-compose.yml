@@ -22,7 +22,7 @@ services:
       homepage.group: Monitoring
       homepage.name: Nginx Proxy Manager
       homepage.icon: nginx-proxy-manager.png
-      homepage.href: https://npm.vishalr.in/
+      homepage.href: https://npm.${DOMAIN}/
       homepage.description: Nginx Proxy Manager
 volumes:
   data:

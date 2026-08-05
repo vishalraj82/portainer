@@ -23,7 +23,7 @@ services:
       - homepage.group=Monitoring
       - homepage.name=Ad Guard
       - homepage.icon=adguard-home.png
-      - homepage.href=https://adguard.vishalr.in/
+      - homepage.href=https://adguard.${DOMAIN}/
       - homepage.description=Ad blocking service
 volumes:
   work:

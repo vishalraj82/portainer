@@ -4,7 +4,7 @@ services:
     container_name: beszel
     restart: unless-stopped
     environment:
-      APP_URL: https://beszel.vishalr.in
+      APP_URL: https://beszel.${DOMAIN}
       DOCKER_HOST: tcp://docker-socket-proxy:2375
     networks:
       - docker-socket-access
@@ -16,7 +16,7 @@ services:
       - homepage.group=Monitoring
       - homepage.name=Beszel
       - homepage.icon=beszel.png
-      - homepage.href=https://beszel.vishalr.in/
+      - homepage.href=https://beszel.${DOMAIN}/
       - homepage.description=System monitoring
     healthcheck:
       test: ["CMD", "/beszel", "health", "--url", "http://127.0.0.1:8090"]

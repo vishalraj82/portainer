@@ -9,5 +9,5 @@ services:
       - homepage.group=Utilities
       - homepage.name=Bento PDF
       - homepage.icon=bentopdf.png
-      - homepage.href=https://bentopdf.vishalr.in/
+      - homepage.href=https://bentopdf.${DOMAIN}/
       - homepage.description=Bento PDF utilities

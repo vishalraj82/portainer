@@ -15,7 +15,7 @@ services:
       - homepage.group=Databases
       - homepage.name=MySQL
       - homepage.icon=mysql.png
-      - homepage.href=https://mysql.vishalr.in/
+      - homepage.href=https://mysql.${DOMAIN}/
       - homepage.description=MySQL
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:5.2.3
@@ -29,7 +29,7 @@ services:
       - homepage.group=Databases
       - homepage.name=PHPMyAdmin
       - homepage.icon=phpmyadmin.png
-      - homepage.href=https://pma.vishalr.in/
+      - homepage.href=https://pma.${DOMAIN}/
       - homepage.description=PHP based GUI for MySQL access
 
 volumes:

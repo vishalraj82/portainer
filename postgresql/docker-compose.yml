@@ -15,5 +15,5 @@ services:
       - homepage.group=Databases
       - homepage.name=Adminer
       - homepage.icon=adminer.png
-      - homepage.href=https://adminer.vishalr.in/
+      - homepage.href=https://adminer.${DOMAIN}/
       - homepage.description=Web GUI for databases

@@ -9,5 +9,5 @@ services:
       - homepage.group=Utilities
       - homepage.name=Omni tools
       - homepage.icon=omni-tools.png
-      - homepage.href=https://omnitools.vishalr.in/
+      - homepage.href=https://omnitools.${DOMAIN}/
       - homepage.description=Omni tools

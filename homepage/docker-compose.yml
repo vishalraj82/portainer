@@ -5,7 +5,7 @@ services:
     container_name: homepage
     environment:
       DOCKER_HOST: tcp://docker-socket-proxy:2375
-      HOMEPAGE_ALLOWED_HOSTS: home.vishalr.in
+      HOMEPAGE_ALLOWED_HOSTS: home.${DOMAIN}
     networks:
       - docker-socket-access
     ports:

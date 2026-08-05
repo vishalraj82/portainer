@@ -10,7 +10,7 @@ services:
       PUID: 1000
       PGID: 1000
       APP_KEY: base64:WAgBBXwKQigjFw7eNot7/D1NTwduzB0kTCmUZKq/RbI=
-      APP_URL: https://speed.vishalr.in
+      APP_URL: https://speed.${DOMAIN}
       APP_TIMESONE: Asia/Dubai
       APP_LOCALE: en
       DISPLAY_TIMEZONE: Asia/Dubai
@@ -25,9 +25,9 @@ services:
       - config:/config
     labels:
       - homepage.group=Monitoring
-      - homepage.name=ISP Speed Test 
+      - homepage.name=ISP Speed Test
       - homepage.icon=speed-test.png
-      - homepage.href=https://speed.vishalr.in/
+      - homepage.href=https://speed.${DOMAIN}/
       - homepage.description=Monitor ISP speed
   speedtest-tracker-night:
     image: lscr.io/linuxserver/speedtest-tracker:latest
@@ -37,7 +37,7 @@ services:
       PUID: 1000
       PGID: 1000
       APP_KEY: base64:WAgBBXwKQigjFw7eNot7/D1NTwduzB0kTCmUZKq/RbI=
-      APP_URL: https://speed.vishalr.in
+      APP_URL: https://speed.${DOMAIN}
       APP_TIMESONE: Asia/Dubai
       APP_LOCALE: en
       DISPLAY_TIMEZONE: Asia/Dubai
