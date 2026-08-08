@@ -55,7 +55,7 @@ Allows to map services (local or otherwise) based on categories and other groupi
 - ### [*MySQL*](https://hub.docker.com/_/mysql)
 Relational database server, bundled with [PHPMyAdmin](https://hub.docker.com/r/phpmyadmin/phpmyadmin) for a browser based admin UI.
 - ### [*Nginx Proxy Manager*](https://hub.docker.com/r/jc21/nginx-proxy-manager)
-Reverse proxy with a GUI for managing hosts, SSL certificates (Let's Encrypt) and access lists.
+Reverse proxy with a GUI for managing hosts, SSL certificates (Let's Encrypt) and access lists. Issuing SSL certificates requires a real domain with DNS you control; if you don't own one, a free DNS provider such as [DuckDNS](https://www.duckdns.org/) can be used instead.
 - ### [*Ollama*](https://hub.docker.com/r/ollama/ollama) and [*Open WebUI*](https://github.com/open-webui/open-webui/pkgs/container/open-webui)
 Runs large language models locally, with Open WebUI providing a ChatGPT-like browser interface on top.
 - ### [*Omni tools*](https://hub.docker.com/r/iib0011/omni-tools)
@@ -89,7 +89,7 @@ Once Portainer is up, everything else is managed through its browser GUI — eve
 3. **MySQL** — deployed next, through the Portainer GUI. It is used as the database for Nginx Proxy Manager, so it must be up and reachable before that stack is deployed.
 4. **Nginx Proxy Manager** — deployed after MySQL, and configured to use it as its database instead of the default SQLite.
 
-   Nginx Proxy Manager needs a domain to issue SSL certificates (via Let's Encrypt) for all the local services. A real, owned domain is always the better option, but a free DNS provider works as an alternative if you don't have one.
+   Nginx Proxy Manager needs a domain to issue SSL certificates (via Let's Encrypt) for all the local services. A real, owned domain is always the better option, but a free DNS provider such as [DuckDNS](https://www.duckdns.org/) works as an alternative if you don't have one.
 
 ### Or, start everything with one script
 
